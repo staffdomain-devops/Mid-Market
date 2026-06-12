@@ -44,7 +44,8 @@ Generate credible, insight-led enterprise outreach at scale without manual resea
 - **Architecture reference:** `rebuild-prompt.md` contains the proven system architecture template this project implements
 - **Existing HubSpot integration:** Contact uses HubSpot MCP for reading — the pipeline uses the HubSpot REST API + SDK for writes
 - **Chorus AI:** Token-based auth (`Token XXXXXXXX` header); conversation IDs sourced from meeting notes regex + company-name search
-- **Python stack:** 3.12, `hubspot-api-client>=12.0.0`, `requests>=2.31.0`, `beautifulsoup4>=4.12.0`, `anthropic>=0.30.0`, `tiktoken>=0.7.0`, `tenacity>=9.0.0`
+- **Python stack:** 3.12, `hubspot-api-client>=12.0.0`, `requests>=2.32.0`, `beautifulsoup4>=4.12.0`, `anthropic>=0.109.0`, `tiktoken>=0.7.0`, `tenacity>=9.0.0`
+- **GitHub repo:** `staffdomain-devops/Mid-Market` (https://github.com/staffdomain-devops/Mid-Market)
 
 ## Constraints
 
