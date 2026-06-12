@@ -27,7 +27,19 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. HubSpot Private App token can read a test contact and list its properties via the API with all required scopes granted
   3. All HubSpot custom contact properties (`subject_1`-`subject_7`, `email_1`-`email_7`, `sd_mm_sdr_notes`, `sd_mm_generated_date`) exist in the portal and are writable via the API
   4. Make.com scenario is drafted with the correct `workflow_dispatch` POST payload documented and the PAT scope (`actions:write`) confirmed
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+
+**Wave 1** *(parallel — independent systems)*
+- [ ] 00-P01-github-setup-PLAN.md — GitHub repo scaffold + 4 Actions secrets + workflow_dispatch 204 verification
+- [ ] 00-P02-hubspot-private-app-PLAN.md — HubSpot Private App with 7 CRM scopes + token write-scope verification
+
+**Wave 2** *(blocked on Wave 1: P02 completion)*
+- [ ] 00-P03-hubspot-properties-PLAN.md — 17 custom contact properties created and write-verified via API
+
+**Wave 3** *(blocked on Wave 1 + Wave 2 completion)*
+- [ ] 00-P04-makecom-trigger-PLAN.md — Make.com scenario + end-to-end Phase 0 success criteria verification
 
 ### Phase 1: Core Pipeline Build
 **Goal**: End-to-end pipeline functional — a `contact_id` dispatch produces generated emails and SDR notes written to HubSpot
@@ -60,6 +72,6 @@ Phases execute in numeric order: 0 → 1 → 2
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Pre-Build Setup | 0/TBD | Not started | - |
+| 0. Pre-Build Setup | 0/4 | Planned | - |
 | 1. Core Pipeline Build | 0/TBD | Not started | - |
 | 2. SDR Validation and Hardening | 0/TBD | Not started | - |
