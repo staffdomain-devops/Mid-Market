@@ -5,14 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-06-12)
 
 **Core value:** Generate credible, insight-led enterprise outreach at scale without manual research or copywriting
-**Current focus:** Phase 0 — Pre-Build Setup
+**Current focus:** Phase 0 — Pre-Build Setup (execute) → Phase 1 — Core Pipeline Build (execute)
 
 ## Current Position
 
 Phase: 0 of 3 (Pre-Build Setup)
 Plan: 0 of 4 in current phase
-Status: Ready to execute
-Last activity: 2026-06-12 — Phase 0 planned (4 plans, 3 waves)
+Status: Ready to execute (Phase 0 and Phase 1 planned)
+Last activity: 2026-06-12 — Phase 1 planned (9 plans, 6 waves); Phase 0 planned (4 plans, 3 waves)
 
 Progress: [░░░░░░░░░░] 0%
 
