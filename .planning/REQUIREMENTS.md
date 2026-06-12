@@ -86,10 +86,37 @@
 
 ## Traceability
 
-| Phase | Requirements |
-|-------|-------------|
-| Phase 0: Pre-Build Setup | SETUP-01, SETUP-02, SETUP-03, SETUP-04, TRIGGER-01 |
-| Phase 1: Core Pipeline | PIPE-01, PIPE-02, PIPE-03, PIPE-04, PIPE-05, FETCH-01, FETCH-02, FETCH-03, TOKEN-01, GEN-01, GEN-02, GEN-03, GEN-04, WRITE-01, WRITE-02, ERR-01, ERR-02, ERR-03, PROMPT-01, PROMPT-02, FILES-01, TRIGGER-02 |
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| SETUP-01 | Phase 0: Pre-Build Setup | Pending |
+| SETUP-02 | Phase 0: Pre-Build Setup | Pending |
+| SETUP-03 | Phase 0: Pre-Build Setup | Pending |
+| SETUP-04 | Phase 0: Pre-Build Setup | Pending |
+| TRIGGER-01 | Phase 0: Pre-Build Setup | Pending |
+| PIPE-01 | Phase 1: Core Pipeline Build | Pending |
+| PIPE-02 | Phase 1: Core Pipeline Build | Pending |
+| PIPE-03 | Phase 1: Core Pipeline Build | Pending |
+| PIPE-04 | Phase 1: Core Pipeline Build | Pending |
+| PIPE-05 | Phase 1: Core Pipeline Build | Pending |
+| FETCH-01 | Phase 1: Core Pipeline Build | Pending |
+| FETCH-02 | Phase 1: Core Pipeline Build | Pending |
+| FETCH-03 | Phase 1: Core Pipeline Build | Pending |
+| TOKEN-01 | Phase 1: Core Pipeline Build | Pending |
+| GEN-01 | Phase 1: Core Pipeline Build | Pending |
+| GEN-02 | Phase 1: Core Pipeline Build | Pending |
+| GEN-03 | Phase 1: Core Pipeline Build | Pending |
+| GEN-04 | Phase 1: Core Pipeline Build | Pending |
+| WRITE-01 | Phase 1: Core Pipeline Build | Pending |
+| WRITE-02 | Phase 1: Core Pipeline Build | Pending |
+| ERR-01 | Phase 1: Core Pipeline Build | Pending |
+| ERR-02 | Phase 1: Core Pipeline Build | Pending |
+| ERR-03 | Phase 1: Core Pipeline Build | Pending |
+| PROMPT-01 | Phase 1: Core Pipeline Build | Pending |
+| PROMPT-02 | Phase 1: Core Pipeline Build | Pending |
+| FILES-01 | Phase 1: Core Pipeline Build | Pending |
+| TRIGGER-02 | Phase 1: Core Pipeline Build | Pending |
+
+**Coverage:** 27/27 v1 requirements mapped
 
 ---
 
