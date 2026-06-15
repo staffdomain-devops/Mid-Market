@@ -8,9 +8,135 @@ on:
       contact_email:
         description: "HubSpot contact email"
         required: true
+
 jobs:
-  placeholder:
+  generate:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Mid-Market
+
     steps:
-      - name: Placeholder
-        run: echo "Phase 1 will replace this stub"
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate inputs
+        env:
+          INPUT_CONTACT_ID: ${{ inputs.contact_id }}
+          INPUT_CONTACT_EMAIL: ${{ inputs.contact_email }}
+        run: |
+          python - <<'EOF'
+          import os, sys
+          cid = os.environ.get("INPUT_CONTACT_ID", "").strip()
+          email = os.environ.get("INPUT_CONTACT_EMAIL", "").strip()
+          if not cid or not email:
+              print("ERROR: contact_id and contact_email are both required", file=sys.stderr)
+              sys.exit(1)
+          print(f"Inputs validated: contact_id={cid}, contact_email={email}")
+          EOF
+
+      - name: Step 1 — Fetch HubSpot contact
+        env:
+          INPUT_CONTACT_ID: ${{ inputs.contact_id }}
+          INPUT_CONTACT_EMAIL: ${{ inputs.contact_email }}
+          HUBSPOT_API_KEY: ${{ secrets.HUBSPOT_API_KEY }}
+        run: python scripts/fetch_hubspot.py
+
+      - name: Step 2 — Fetch Chorus transcripts
+        env:
+          CHORUS_API_TOKEN: ${{ secrets.CHORUS_API_TOKEN }}
+        run: python scripts/fetch_chorus.py
+
+      - name: Step 3 — Compute campaign tokens
+        run: python scripts/compute_campaign_tokens.py
+
+      - name: Step 4 — Generate campaign
+        env:
+          INPUT_CONTACT_ID: ${{ inputs.contact_id }}
+          INPUT_CONTACT_EMAIL: ${{ inputs.contact_email }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/generate_campaign.py
+
+      - name: Step 5 — Write back to HubSpot
+        env:
+          INPUT_CONTACT_ID: ${{ inputs.contact_id }}
+          INPUT_CONTACT_EMAIL: ${{ inputs.contact_email }}
+          HUBSPOT_API_KEY: ${{ secrets.HUBSPOT_API_KEY }}
+        run: python scripts/write_hubspot.py
+
+      - name: Upload campaign output artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-output-${{ inputs.contact_id }}
+          path: ${{ runner.temp }}/campaign_output.json
+          if-no-files-found: ignore
+
+      - name: Upload failed contacts artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-contacts-${{ inputs.contact_id }}
+          path: ${{ runner.temp }}/failed_contacts.json
+          if-no-files-found: ignore
+
+      - name: Send Teams failure notification
+        if: failure()
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          INPUT_CONTACT_ID: ${{ inputs.contact_id }}
+          INPUT_CONTACT_EMAIL: ${{ inputs.contact_email }}
+        run: |
+          python - <<'EOF'
+          import json, os, sys
+          import urllib.request
+
+          webhook = os.environ.get("TEAMS_WEBHOOK_URL", "").strip()
+          if not webhook:
+              print("TEAMS_WEBHOOK_URL not set — skipping notification", file=sys.stderr)
+              sys.exit(0)
+
+          contact_id = os.environ.get("INPUT_CONTACT_ID", "unknown")
+          contact_email = os.environ.get("INPUT_CONTACT_EMAIL", "unknown")
+          run_url = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          failed_step = "unknown"
+          error_message = "See workflow logs"
+          try:
+              dlq_path = os.path.join(os.environ.get("RUNNER_TEMP", "."), "failed_contacts.json")
+              with open(dlq_path) as f:
+                  dlq = json.load(f)
+              failed_step = dlq.get("failed_step", "unknown")
+              error_message = dlq.get("error_message", "")[:500]
+          except Exception:
+              pass
+
+          payload = {
+              "text": (
+                  f"**Campaign Generation Failed**\n\n"
+                  f"Contact: {contact_email} (ID: {contact_id})\n"
+                  f"Failed step: {failed_step}\n"
+                  f"Error: {error_message}\n"
+                  f"Run: {run_url}"
+              )
+          }
+          data = json.dumps(payload).encode()
+          req = urllib.request.Request(
+              webhook, data=data,
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  print(f"Teams notification sent: HTTP {resp.status}")
+          except Exception as e:
+              print(f"WARNING: Teams notification failed: {e}", file=sys.stderr)
+          EOF
