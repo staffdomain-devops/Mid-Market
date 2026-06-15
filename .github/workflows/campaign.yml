@@ -1,0 +1,16 @@
+name: Campaign Generation
+on:
+  workflow_dispatch:
+    inputs:
+      contact_id:
+        description: "HubSpot contact numeric ID"
+        required: true
+      contact_email:
+        description: "HubSpot contact email"
+        required: true
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder
+        run: echo "Phase 1 will replace this stub"
